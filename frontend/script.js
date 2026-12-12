@@ -46,10 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const systemStatusTitle = document.getElementById("systemStatusTitle");
   const systemStatusSub = document.getElementById("systemStatusSub");
 
-  // Determine base API url (works both standalone and through FastAPI server)
-  const API_BASE = window.location.port === "8000" 
-    ? "" 
-    : "http://127.0.0.1:8000";
+  // Determine base API url (same-origin when served by FastAPI/reverse proxy; localhost fallback for file:// or separate dev servers)
+  const isLocalDevServer =
+    window.location.protocol === "file:" ||
+    (["5500", "3000", "5173"].includes(window.location.port) &&
+      ["localhost", "127.0.0.1"].includes(window.location.hostname));
+  const API_BASE = isLocalDevServer ? "http://127.0.0.1:8000" : "";
 
   /* =========================================================
      1. TAB NAVIGATION

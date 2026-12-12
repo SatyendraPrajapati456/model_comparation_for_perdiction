@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    container_name: house-price-prediction
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: ${DATABASE_URL:-}

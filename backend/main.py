@@ -98,8 +98,9 @@ def serve_frontend():
 
 
 @app.get("/style.css", include_in_schema=False)
+@app.get("/app/style.css", include_in_schema=False)
 def serve_style():
-    """Serves the CSS stylesheet directly at root path."""
+    """Serves the CSS stylesheet directly at root and /app paths."""
     css_file = os.path.join(frontend_dir, "style.css")
     if os.path.exists(css_file):
         return FileResponse(css_file, media_type="text/css")
@@ -107,8 +108,9 @@ def serve_style():
 
 
 @app.get("/script.js", include_in_schema=False)
+@app.get("/app/script.js", include_in_schema=False)
 def serve_script():
-    """Serves the JavaScript file directly at root path."""
+    """Serves the JavaScript file directly at root and /app paths."""
     js_file = os.path.join(frontend_dir, "script.js")
     if os.path.exists(js_file):
         return FileResponse(js_file, media_type="application/javascript")
