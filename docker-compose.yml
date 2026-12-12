@@ -1,6 +1,6 @@
 services:
   app:
-    build: .
+    image: satyendra899/project-07-sem:latest
     container_name: house-price-prediction
     restart: unless-stopped
     ports:
