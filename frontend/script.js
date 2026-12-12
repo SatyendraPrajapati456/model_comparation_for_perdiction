@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const systemStatusSub = document.getElementById("systemStatusSub");
 
   // Determine base API url (works both standalone and through FastAPI server)
-  const API_BASE = window.location.origin.includes(":8000") || window.location.origin.includes("localhost") 
+  const API_BASE = window.location.port === "8000" 
     ? "" 
     : "http://127.0.0.1:8000";
 

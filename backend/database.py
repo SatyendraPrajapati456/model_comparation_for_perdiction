@@ -14,6 +14,9 @@ load_dotenv()
 # Check environment for DATABASE_URL (e.g. postgresql://user:password@localhost:5432/house_db)
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 if not DATABASE_URL:
     # Local fallback SQLite database if PostgreSQL URL is not provided in .env
     DATABASE_URL = "sqlite:///./predictions.db"
